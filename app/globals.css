@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THEME TOKENS
+   Light is the default theme. Dark = near-black with a blue tint.
+   Brand green + alert red stay consistent accents in both modes.
+   ============================================================ */
+
+@theme {
+  /* light defaults — Tailwind emits these as :root CSS variables */
+  --color-ink: #f5f8f6;
+  --color-ink-2: #eef4f0;
+  --color-panel: #ffffff;
+  --color-line: rgba(22, 163, 74, 0.16);
+  --color-brand: #16a34a;
+  --color-brand-strong: #15803d;
+  --color-danger: #dc2626;
+  --color-mist: #55685d;
+  --color-snow: #0c1712;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* extended, non-Tailwind tokens */
+  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(240, 248, 243, 0.7));
+  --glass-border: rgba(22, 163, 74, 0.2);
+  --glass-shadow: 0 24px 60px -28px rgba(13, 44, 26, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --chip-bg: rgba(22, 163, 74, 0.08);
+  --chip-border: rgba(22, 163, 74, 0.25);
+  --glow-a: rgba(34, 197, 94, 0.16);
+  --glow-b: rgba(21, 128, 61, 0.12);
+  --hero-ambient: radial-gradient(ellipse at top, rgba(34, 197, 94, 0.14), transparent 55%);
+  --veil: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.12), transparent 65%);
+  --particle-rgb: 21, 128, 61;
+  --particle-alpha: 0.35;
+  --track: rgba(22, 163, 74, 0.14);
+  --nav-bg: rgba(245, 248, 246, 0.7);
+  --btn-ink: #ffffff;
+  --glow-text: 0 0 30px rgba(22, 163, 74, 0.28);
+  --grad-tip: #4ade80;
+  --selection: rgba(34, 197, 94, 0.35);
+  --btn-shadow: rgba(34, 197, 94, 0.5);
+  --btn-shadow-hover: rgba(34, 197, 94, 0.7);
+}
+
+html[data-theme="dark"] {
+  /* Blue is the BACKGROUND/panel tint only — near-black with a blue cast.
+     Accents stay Muno green in both themes; never tint an accent blue. */
+  --color-ink: #070b18;
+  --color-ink-2: #0a1022;
+  --color-panel: #0d1428;
+  --color-line: rgba(125, 155, 220, 0.14);
+  --color-brand: #22c55e;
+  --color-brand-strong: #16a34a;
+  --color-danger: #f87171;
+  --color-mist: #93a3b8;
+  --color-snow: #eef3fb;
+
+  --glass-bg: linear-gradient(150deg, rgba(23, 34, 66, 0.55), rgba(10, 15, 34, 0.65));
+  --glass-border: rgba(125, 155, 220, 0.18);
+  --glass-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(190, 210, 245, 0.08);
+  --chip-bg: rgba(34, 197, 94, 0.1);
+  --chip-border: rgba(34, 197, 94, 0.3);
+  --glow-a: rgba(59, 130, 246, 0.15);
+  --glow-b: rgba(37, 99, 235, 0.15);
+  --hero-ambient: radial-gradient(ellipse at top, rgba(37, 78, 130, 0.35), transparent 55%);
+  --veil: radial-gradient(ellipse at center, rgba(127, 29, 29, 0.35), transparent 65%);
+  --particle-rgb: 134, 239, 172;
+  --particle-alpha: 0.5;
+  --track: rgba(134, 239, 172, 0.12);
+  --nav-bg: rgba(7, 11, 24, 0.62);
+  --btn-ink: #03150a;
+  --glow-text: 0 0 34px rgba(34, 197, 94, 0.45);
+  --grad-tip: #86efac;
+  --selection: rgba(34, 197, 94, 0.35);
+  --btn-shadow: rgba(34, 197, 94, 0.5);
+  --btn-shadow-hover: rgba(34, 197, 94, 0.7);
+}
+
+html {
+  scroll-behavior: initial;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-snow);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+/* ---------- glass ---------- */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+  border-radius: 1.25rem;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.glass-chip {
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------- text ---------- */
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.text-glow {
+  text-shadow: var(--glow-text);
+}
+
+.gradient-text {
+  background: linear-gradient(92deg, var(--color-brand-strong) 5%, var(--color-brand) 55%, var(--grad-tip) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="dark"] .gradient-text {
+  background: linear-gradient(92deg, #eef3fb 10%, #86efac 55%, #22c55e 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* SplitText rewraps words into transformed inline-block divs, and an ancestor's
+   background-clip:text does not paint through them — the glyphs stay transparent
+   and the text vanishes. Re-apply the clip on whatever SplitText generated. */
+.gradient-text > * {
+  background-image: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.split-parent .split-line {
+  overflow: hidden;
+}
+
+/* shared brand accent rule used by cards + progress bars */
+.accent-bar {
+  background: linear-gradient(to right, var(--color-brand-strong), var(--color-brand));
+}
+
+/* ---------- ambient ---------- */
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+.glow-a { background: var(--glow-a); }
+.glow-b { background: var(--glow-b); }
+
+.hero-ambient { background: var(--hero-ambient); }
+.veil-bg { background: var(--veil); }
+.nav-blur { background: var(--nav-bg); }
+.bar-track { background: var(--track); }
+
+/* ---------- buttons ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-brand), var(--color-brand-strong));
+  color: var(--btn-ink);
+  font-weight: 600;
+  box-shadow: 0 12px 40px -12px var(--btn-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 54px -12px var(--btn-shadow-hover);
+}
+
+.btn-ghost {
+  border: 1px solid var(--chip-border);
+  color: var(--color-snow);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--color-brand);
+  background: var(--chip-bg);
+  transform: translateY(-2px);
+}
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 9999px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--color-snow);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.theme-toggle:hover {
+  transform: rotate(15deg) scale(1.06);
+  border-color: var(--color-brand);
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
