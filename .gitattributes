@@ -1,0 +1,23 @@
+# Text files: normalize to LF in the repo and in the working tree.
+* text=auto eol=lf
+
+# Binary assets — never normalized, never diffed as text.
+# (/public/logos and /public/team land here per the TODOs in
+#  RecognitionsSection.tsx and TeamSection.tsx.)
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.avif binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.mp4  binary
+*.webm binary
+*.pdf  binary
+
+# SVG is XML — keep it as text so diffs stay readable.
+*.svg text eol=lf
