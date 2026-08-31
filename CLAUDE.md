@@ -51,5 +51,8 @@ npm run build   # must pass before every commit — it is the CI gate for now
 7. Headless WordPress blog via REST API.
 8. MBrain chat widget embed (only after the chat backend is stable).
 
+## Workflow
+Every approved change ends with a commit and push. Conventional commit messages (feat/fix/chore/docs). `npm run build` must pass before every commit.
+
 ## Definition of done for any PR
 Build passes · both themes checked · reduced-motion checked · mobile viewport checked · no hardcoded colors · no console errors.
